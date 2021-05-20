@@ -1,5 +1,5 @@
 Welcome to the Harvest wiki!
 
-[FAQ](https://github.com/NetApp/harvest-private/wiki/FAQ)
+[FAQ](https://github.com/NetApp/harvest/wiki/FAQ)
 
-[Troubleshooting Harvest](https://github.com/NetApp/harvest-private/wiki/Troubleshooting-Harvest)
+[Troubleshooting Harvest](https://github.com/NetApp/harvest/wiki/Troubleshooting-Harvest)
