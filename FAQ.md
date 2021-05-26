@@ -14,7 +14,7 @@ There is a German service provider who is doing this. They have service managers
 ### Question
 What permissions does Harvest need to talk to ONTAP?
 ### Answer
-Permissions, authentication, role based security, and creating a Harvest user are covered [here](https://github.com/NetApp/harvest/tree/main/cmd/collectors/zapiperf#authentication).
+Permissions, authentication, role based security, and creating a Harvest user are covered [here](https://github.com/NetApp/harvest/blob/main/docs/AuthAndPermissions.md).
 
 ## ONTAP counters are missing
 ### Question
