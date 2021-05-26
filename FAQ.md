@@ -9,3 +9,7 @@ Grafana templates support the $__user variable to make pre-selections and decisi
 You can use that + metadata mapping the user <-> SVM. With both of those you can build SVM specific dashboards. 
  
 There is a German service provider who is doing this. They have service managers responsible for a set of customers – and only want to see the data/dashboards of their corresponding customers.
+
+## Capacity Metrics
+### Question
+### Answer
