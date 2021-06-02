@@ -25,4 +25,6 @@ Instead of modifying the out-of-the-box templates in the `conf/` directory, it i
 
 ## Capacity Metrics
 ### Question
+How are capacity and other metrics calculated by Harvest?
 ### Answer
+Each collector has its own way of collecting and post-processing metrics. Check the documentation of each individual collector (usually under section #Metrics). Capacity and hardware-related metrics are collected by the [Zapi collector](conf/collectors/zapi/README.md#Metrics) which emits metrics as they are without any additional calculation. Performance metrics are collected by the [ZapiPerf collector](conf/collectors/zapiperf/README.md#Metrics) and the final values are calculated from the delta of two consequent polls.
