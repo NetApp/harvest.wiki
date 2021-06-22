@@ -30,11 +30,32 @@ harvest.yml
 
 `curl http://machine-this-is-running-harvest:prometheus-port-in-harvest-yaml/metrics`
 
+
 ## How do I start Harvest in debug mode?
-`harvest start --foreground`
 
-If your `harvest.yml` file contains more than one poller, you will need to comment out all but one.
+Use the `--debug` flag when starting a poller. In debug mode, the poller will only collect metrics, but not write to databases. Another useful is the `--foreground` flag, that will write all log messages to the terminal. Note that you can only start one poller in foreground mode.
 
+Finally, you can use `--loglevel=1` or `--verbose`, if you really want to see a lot of log messages. If you want to go see even more log messages, you can use `--loglevel=0` or `--trace`.
+
+Example:
+
+`harvest start my_poller --foreground --debug --loglevel=0`
+
+which is equal to:
+
+`harvest start my_poller -fdt`
+
+
+## How do I start Harvest in foreground mode?
+See [How do I start Harvest in debug mode?](#how-do-i-start-harvest-in-debug-mode)
+
+## How do I start my poller with only one collector?
+
+Since a poller will start a large number of collectors (each collector-object pair is treated as a collector), often it's hard to find the issue you are looking for. It might be therefore useful to start one single collector-object pair for troubleshooting. You can use the `--collectors` and `--objects` flags for that. For example, start only the ZapiPerf collector with the SystemNode object:
+
+`harvest start my_poller --collectors ZapiPerf --objects SystemNode`
+
+(To find to correct object name, check `conf/COLLECTOR/default.yaml` file of the collector).
 
 ## Errors in the log file
  
