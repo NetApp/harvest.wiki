@@ -33,9 +33,9 @@ harvest.yml
 
 ## How do I start Harvest in debug mode?
 
-Use the `--debug` flag when starting a poller. In debug mode, the poller will only collect metrics, but not write to databases. Another useful is the `--foreground` flag, that will write all log messages to the terminal. Note that you can only start one poller in foreground mode.
+Use the `--debug` flag when starting a poller. In debug mode, the poller will only collect metrics, but not write to databases. Another useful flag is `--foreground`, in which case all log messages are written to the terminal. Note that you can only start one poller in foreground mode.
 
-Finally, you can use `--loglevel=1` or `--verbose`, if you really want to see a lot of log messages. If you want to go see even more log messages, you can use `--loglevel=0` or `--trace`.
+Finally, you can use `--loglevel=1` or `--verbose`, if you want to see a lot of log messages. For even more, you can use `--loglevel=0` or `--trace`.
 
 Example:
 
@@ -51,7 +51,7 @@ See [How do I start Harvest in debug mode?](#how-do-i-start-harvest-in-debug-mod
 
 ## How do I start my poller with only one collector?
 
-Since a poller will start a large number of collectors (each collector-object pair is treated as a collector), often it's hard to find the issue you are looking for. It might be therefore useful to start one single collector-object pair for troubleshooting. You can use the `--collectors` and `--objects` flags for that. For example, start only the ZapiPerf collector with the SystemNode object:
+Since a poller will start a large number of collectors (each collector-object pair is treated as a collector), it is often hard to find the issue you are looking for in the abundance of log messages. It might be therefore useful to start one single collector-object pair when troubleshooting. You can use the `--collectors` and `--objects` flags for that. For example, start only the ZapiPerf collector with the SystemNode object:
 
 `harvest start my_poller --collectors ZapiPerf --objects SystemNode`
 
