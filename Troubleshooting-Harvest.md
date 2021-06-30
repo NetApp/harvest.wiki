@@ -58,4 +58,28 @@ Since a poller will start a large number of collectors (each collector-object pa
 (To find to correct object name, check `conf/COLLECTOR/default.yaml` file of the collector).
 
 ## Errors in the log file
+
+### Some of my clusters are not showing up in Grafana
+The logs show these errors:
+```
+context deadline exceeded (Client.Timeout or context cancellation while reading body)
+
+and then for each volume
+
+skipped instance [9c90facd-3730-48f1-b55c-afacc35c6dbe]: not found in cache
+```
+
+### Workaround
+> context deadline exceeded (Client.Timeout or context cancellation while reading body)
+
+means Harvest is timing out when talking to your cluster. This sometimes happens when you have a large number of resources (e.g. volumes).
+
+You can increase Harvest's `client_timeout` by editing `conf/zapi/default.yaml` and adding a `client_timeout` line around line 9, like so:
+
+```
+# increase the timeout to 60 seconds
+client_timeout: 60
+```
+
+
  
