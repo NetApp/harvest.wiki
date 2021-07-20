@@ -28,3 +28,9 @@ Instead of modifying the out-of-the-box templates in the `conf/` directory, it i
 How are capacity and other metrics calculated by Harvest?
 ### Answer
 Each collector has its own way of collecting and post-processing metrics. Check the documentation of each individual collector (usually under section #Metrics). Capacity and hardware-related metrics are collected by the [Zapi collector](https://github.com/NetApp/harvest/tree/main/cmd/collectors/zapi/README.md#Metrics) which emits metrics as they are without any additional calculation. Performance metrics are collected by the [ZapiPerf collector](https://github.com/NetApp/harvest/tree/main/cmd/collectors/zapiperf/README.md#Metrics) and the final values are calculated from the delta of two consequent polls.
+
+## Tagging Volumes
+### Question
+How do I tag ONTAP volumes with metadata and surface that data in Harvest?
+### Answer
+See [volume tagging issue](https://github.com/NetApp/harvest/issues/209#issuecomment-879751733) and [volume tagging via sub-templates](https://github.com/NetApp/harvest/issues/309#issuecomment-882553771)
