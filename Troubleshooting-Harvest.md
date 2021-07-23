@@ -10,7 +10,7 @@ Run the following, replacing `<poller>` with the poller from your `harvest.yaml`
 
 Copy and paste the output into your issue. Here's an example:
 ```
-./bin/harvest --config -p infinity show system
+./bin/harvest -p infinity show system
 connected to infinity (NetApp Release 9.8P2: Tue Feb 16 03:49:46 UTC 2021)
 [results]                             -                                   *
   [build-timestamp]                   -                          1613447386
