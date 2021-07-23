@@ -1,6 +1,30 @@
 # Checklists for Harvest
 A set of steps to go through when something goes wrong.
 
+## What version of ONTAP do you have?
+Run the following, replacing `<poller>` with the poller from your `harvest.yaml`
+
+```
+./bin/harvest zapi -p <poller> show system
+```
+
+Copy and paste the output into your issue. Here's an example:
+```
+./bin/harvest --config -p infinity show system
+connected to infinity (NetApp Release 9.8P2: Tue Feb 16 03:49:46 UTC 2021)
+[results]                             -                                   *
+  [build-timestamp]                   -                          1613447386
+  [is-clustered]                      -                                true
+  [version]                           - NetApp Release 9.8P2: Tue Feb 16 03:49:46 UTC 2021
+  [version-tuple]                     -                                   *
+    [system-version-tuple]            -                                   *
+      [generation]                    -                                   9
+      [major]                         -                                   8
+      [minor]                         -                                   0
+
+```
+
+
 ## Install fails
 
 I tried to install and ...
