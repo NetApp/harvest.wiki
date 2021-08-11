@@ -93,17 +93,49 @@ and then for each volume
 skipped instance [9c90facd-3730-48f1-b55c-afacc35c6dbe]: not found in cache
 ```
 
-### Workaround
+### Workarounds
 > context deadline exceeded (Client.Timeout or context cancellation while reading body)
 
-means Harvest is timing out when talking to your cluster. This sometimes happens when you have a large number of resources (e.g. volumes).
+means Harvest is timing out when talking to your cluster. This sometimes happens when you have a large number of resources (e.g. volumes). 
 
-You can increase Harvest's `client_timeout` by editing `conf/zapi/default.yaml` and adding a `client_timeout` line around line 9, like so:
+There are a few parameters that you can change to avoid this from happening. You can do this by editing the subtemplate of the resource affected. E.g. you can add the parameters in `conf/zapiperf/cdot/9.8.0/volume.yaml` or `conf/zapi/cdot/9.8.0/volume.yaml`. If the errors happen for most of the resources, you can add them in the main template of the collector (`conf/zapi/default.yaml` or `conf/zapiperf/default.yaml`) to apply it on all objects.
 
-```
+#### `client_timeout`
+
+Increase the `client_timeout` value by adding a `client_timeout` line at the beginning of the template, like so:
+
+```yaml
 # increase the timeout to 60 seconds
 client_timeout: 60
 ```
 
+#### `batch_size`
 
- 
+Decrease the `batch_size` value by adding a `batch_size` line at the beginning of the template. The default value of this parameter is `500`. By decreasing it, the collector will fetch less instances during each API request. Example:
+
+```yaml
+# decrease number of instances to 200 for each API request
+batch_size: 200
+```
+
+#### `schedule`
+
+If nothing else helps, you can increase the data poll interval of the collector (default is `60s` for ZapiPerf and `180s` for Zapi). You can do this either by adding a `schedule` attribute to the template or, if it already exists, by changing the `- data` line.
+
+Example for ZapiPerf:
+
+```yaml
+# increase data poll frequency to 2 minutes
+schedule:
+  - counter: 1200s
+  - instance: 600s
+  - data: 120s
+```
+Example for Zapi:
+
+```yaml
+# increase data poll frequency to 5 minutes
+schedule:
+  - instance: 600s
+  - data: 300s
+```
