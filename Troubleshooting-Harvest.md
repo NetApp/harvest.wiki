@@ -98,7 +98,7 @@ skipped instance [9c90facd-3730-48f1-b55c-afacc35c6dbe]: not found in cache
 
 means Harvest is timing out when talking to your cluster. This sometimes happens when you have a large number of resources (e.g. volumes). 
 
-There are a few parameters that you can change to avoid this from happening. You can do this by editing the subtemplate of the resource affected. E.g. you can add the parameters in `conf/zapiperf/cdot/9.8.0/volume.yaml` or `conf/zapi/cdot/9.8.0/volume.yaml`. If the errors happen for most of the resources, you can add them in the main template of the collector (`conf/zapi/default.yaml` or `conf/zapiperf/default.yaml`) to apply it on all objects.
+There are a few parameters that you can change to avoid this from happening. You can do this by editing the subtemplate of the resource affected. E.g. you can add the parameters in `conf/zapiperf/cdot/9.8.0/volume.yaml` or `conf/zapi/cdot/9.8.0/volume.yaml`. If the errors happen for most of the resources, you can add them in the main template of the collector (`conf/zapi/default.yaml` or `conf/zapiperf/default.yaml`) to apply them on all objects.
 
 #### `client_timeout`
 
