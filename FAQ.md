@@ -34,3 +34,9 @@ Each collector has its own way of collecting and post-processing metrics. Check 
 How do I tag ONTAP volumes with metadata and surface that data in Harvest?
 ### Answer
 See [volume tagging issue](https://github.com/NetApp/harvest/issues/209#issuecomment-879751733) and [volume tagging via sub-templates](https://github.com/NetApp/harvest/issues/309#issuecomment-882553771)
+
+## REST and Zapi Documentation
+### Question
+How do I relate ONTAP REST endpoints to ZAPI APIs?
+### Answer
+Please refer to the [ONTAPI to REST API mapping document](https://library.netapp.com/ecm/ecm_download_file/ECMLP2874886).
