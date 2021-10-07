@@ -40,3 +40,9 @@ See [volume tagging issue](https://github.com/NetApp/harvest/issues/209#issuecom
 How do I relate ONTAP REST endpoints to ZAPI APIs and attributes? 
 ### Answer
 Please refer to the [ONTAPI to REST API mapping document](https://library.netapp.com/ecm/ecm_download_file/ECMLP2874886).
+
+## Sizing
+### Question
+How much disk space is required by Prometheus?
+### Answer
+A rough approximation is outlined https://devops.stackexchange.com/questions/9298/how-to-calculate-disk-space-required-by-prometheus-v2-2
