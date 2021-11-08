@@ -46,7 +46,7 @@ cluster-01:
   password: mypasw
 ```
 
-Now when you try to commit this file, Talisman will warn you
+Now when you try to commit this file, Talisman will warn you and prevent the commit.
 
 ```sh
 git commit -m 'foo'
