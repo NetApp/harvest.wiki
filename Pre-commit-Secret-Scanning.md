@@ -17,6 +17,9 @@ Copy/paste the following to create a talisman config file
 
 ```sh
 echo "
+scopeconfig:
+  - scope: go
+
 custom_patterns:
 - '(?m)^\s+password:'
 allowed_patterns:
