@@ -54,28 +54,19 @@ This depends on the collectors you've added, # of nodes monitored, cardinality o
 
 Prometheus stores an average of 1-2 bytes per sample. To plan the capacity of a Prometheus server, you can use the rough formula: needed_disk_space = retention_time_seconds * ingested_samples_per_second * bytes_per_sample A rough approximation is outlined https://devops.stackexchange.com/questions/9298/how-to-calculate-disk-space-required-by-prometheus-v2-2
 
-## Topk usage in grafana
+## Topk usage in Grafana
+
 ### Question
-How do I read/interpret topk result in grafana? 
+In Grafana, why do I see more results from topk than I asked for? 
+
 ### Answer
-As per the definition of [topk](https://prometheus.io/docs/prometheus/latest/querying/operators/#aggregation-operators) (largest k elements by sample value) operator from Prometheus, It would return k elements for each given time stamp. 
+[Topk](https://prometheus.io/docs/prometheus/latest/querying/operators/#aggregation-operators) is one of Prometheus's out-of-the-box aggregation operators, and is used to calculate the **largest k elements by sample value**.
 
-* If given input is instant vector, it would return exact k elements
-* If given input is range vector having multiple time stamps, it could give more than k elements.
+Depending on the time range you select, Prometheus will often return more results than you asked for. That's because Prometheus is picking the topk for each time in the graph. In other words, different time series are the topk at different times in the graph. When you use a large duration, there are often many time series.
 
-#### Example use-case:
-If we want to see top k volumes based on the avg_latency in any given time, we can choose the time range this way:
+This is a limitation of Prometheus and can be mitigated by:
 
-Step1:
-- Time range from: X[2022-01-xx 10:xx:xx] to Y[2022-01-xx 20:xx:xx]
-- Then sort the result by max in graph
-- It would have more records as time range is large
+- reducing the time range to a smaller duration that includes fewer topk results - something like a five to ten minute range works well for most of Harvest's charts
+- the panel's table shows only the topk rows and that data can be used to supplement the additional series shown in the charts
 
-Step2:[For more granular]
-
-If we want to get more granular detail, then narrow down the range within 5 or 10 min where we are interested to see details.
-- Time range from: X[2022-01-xx 18:35:xx] to Y[2022-01-xx 18:40:xx]
-
-
-
-
+Additional details: [here](https://stackoverflow.com/questions/38783424/prometheus-topk-returns-more-results-than-expected), [here](https://www.robustperception.io/graph-top-n-time-series-in-grafana), and [here](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
