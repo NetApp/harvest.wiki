@@ -67,6 +67,6 @@ Depending on the time range you select, Prometheus will often return more result
 This is a limitation of Prometheus and can be mitigated by:
 
 - reducing the time range to a smaller duration that includes fewer topk results - something like a five to ten minute range works well for most of Harvest's charts
-- the panel's table shows only the topk rows and that data can be used to supplement the additional series shown in the charts
+- the panel's table shows the current topk rows and that data can be used to supplement the additional series shown in the charts
 
 Additional details: [here](https://stackoverflow.com/questions/38783424/prometheus-topk-returns-more-results-than-expected), [here](https://www.robustperception.io/graph-top-n-time-series-in-grafana), and [here](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
