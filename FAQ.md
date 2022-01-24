@@ -53,3 +53,29 @@ How much disk space is required by Prometheus?
 This depends on the collectors you've added, # of nodes monitored, cardinality of labels, # instances, retention, ingest rate, etc. A good approximation is to curl your Harvest exporter and count the number of samples that it publishes and then feed that information into a Prometheus sizing formula.
 
 Prometheus stores an average of 1-2 bytes per sample. To plan the capacity of a Prometheus server, you can use the rough formula: needed_disk_space = retention_time_seconds * ingested_samples_per_second * bytes_per_sample A rough approximation is outlined https://devops.stackexchange.com/questions/9298/how-to-calculate-disk-space-required-by-prometheus-v2-2
+
+## Topk usage in grafana
+### Question
+How do I read/interpret topk result in grafana? 
+### Answer
+As per the definition of [topk](https://prometheus.io/docs/prometheus/latest/querying/operators/#aggregation-operators) (largest k elements by sample value) operator from Prometheus, It would return k elements for each given time stamp. 
+
+* If given input is instant vector, it would return exact k elements
+* If given input is range vector having multiple time stamps, it could give more than k elements.
+
+#### Example use-case:
+If we want to see top k volumes based on the avg_latency in any given time, we can choose the time range this way:
+
+Step1:
+- Time range from: X[2022-01-xx 10:xx:xx] to Y[2022-01-xx 20:xx:xx]
+- Then sort the result by max in graph
+- It would have more records as time range is large
+
+Step2:[For more granular]
+
+If we want to get more granular detail, then narrow down the range within 5 or 10 min where we are interested to see details.
+- Time range from: X[2022-01-xx 18:35:xx] to Y[2022-01-xx 18:40:xx]
+
+
+
+
