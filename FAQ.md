@@ -70,3 +70,63 @@ This is a limitation of Prometheus and can be mitigated by:
 - the panel's table shows the current topk rows and that data can be used to supplement the additional series shown in the charts
 
 Additional details: [here](https://stackoverflow.com/questions/38783424/prometheus-topk-returns-more-results-than-expected), [here](https://www.robustperception.io/graph-top-n-time-series-in-grafana), and [here](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
+
+## Where are Harvest container images published?
+
+Harvest images are published to both NetApp's (cr.netapp.io) and Docker's (hub.docker.com) image registry. By default, cr.netapp.io is used. 
+
+### How do I switch from DockerHub to NetApp's image registry (cr.netapp.io) or vice-versa?
+
+### Answer
+
+Edit your docker-compose, shell script, Ansible scripts, etc and replace all instances of `rahulguptajss/harvest:latest` with `cr.netapp.io/harvest:latest`. After making these changes, you should stop your containers, pull new images, and restart.
+
+You can verify that you're using the cr.netapp.io images like so:
+
+**Before**
+
+```
+docker image ls -a
+REPOSITORY              TAG       IMAGE ID       CREATED        SIZE
+rahulguptajss/harvest   latest    80061bbe1c2c   10 days ago    85.4MB <=== no prefix in the repository 
+prom/prometheus         v2.33.1   e528f02c45a6   3 weeks ago    204MB       column means from DockerHub
+grafana/grafana         8.3.4     4a34578e4374   5 weeks ago    274MB
+```
+
+**Pull image from cr.netapp.io**
+
+```
+docker pull cr.netapp.io/harvest
+Using default tag: latest
+latest: Pulling from harvest
+Digest: sha256:6ff88153812ebb61e9dd176182bf8a792cde847748c5654d65f4630e61b1f3ae
+Status: Image is up to date for cr.netapp.io/harvest:latest
+cr.netapp.io/harvest:latest
+```
+
+Notice that the `IMAGE ID` for both images are identical since the images are the same.
+
+```
+docker image ls -a
+REPOSITORY              TAG       IMAGE ID       CREATED        SIZE
+cr.netapp.io/harvest    latest    80061bbe1c2c   10 days ago    85.4MB  <== Harvest image from cr.netapp.io
+rahulguptajss/harvest   latest    80061bbe1c2c   10 days ago    85.4MB
+prom/prometheus         v2.33.1   e528f02c45a6   3 weeks ago    204MB
+grafana/grafana         8.3.4     4a34578e4374   5 weeks ago    274MB
+grafana/grafana         latest    1d60b4b996ad   2 months ago   275MB
+prom/prometheus         latest    c10e9cbf22cd   3 months ago   194MB
+```
+
+We can now remove the DockerHub pulled image
+
+```
+docker image rm rahulguptajss/harvest
+Untagged: rahulguptajss/harvest:latest
+Untagged: rahulguptajss/harvest@sha256:6ff88153812ebb61e9dd176182bf8a792cde847748c5654d65f4630e61b1f3ae
+
+docker image ls -a
+REPOSITORY             TAG       IMAGE ID       CREATED        SIZE
+cr.netapp.io/harvest   latest    80061bbe1c2c   10 days ago    85.4MB
+prom/prometheus        v2.33.1   e528f02c45a6   3 weeks ago    204MB
+grafana/grafana        8.3.4     4a34578e4374   5 weeks ago    274MB
+```
