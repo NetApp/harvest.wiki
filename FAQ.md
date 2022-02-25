@@ -79,7 +79,13 @@ Harvest images are published to both NetApp's (cr.netapp.io) and Docker's (hub.d
 
 ### Answer
 
-Edit your docker-compose, shell script, Ansible scripts, etc and replace all instances of `rahulguptajss/harvest:latest` with `cr.netapp.io/harvest:latest`. After making these changes, you should stop your containers, pull new images, and restart.
+Replace all instances of `rahulguptajss/harvest:latest` with `cr.netapp.io/harvest:latest`
+
+- Edit your docker-compose file and make those replacements or regenerate the compose file using the `--image cr.netapp.io/harvest:latest` option)
+
+- Update any shell or Ansible scripts you have that are also using those images
+
+- After making these changes, you should stop your containers, pull new images, and restart.
 
 You can verify that you're using the cr.netapp.io images like so:
 
