@@ -54,6 +54,7 @@ harvest.yml
 
 `curl http://machine-this-is-running-harvest:prometheus-port-in-harvest-yaml/metrics`
 
+* Check file ownership (user/group) and file permissions of your templates, executable, etc in your Harvest home directory (`ls -la /opt/harvest/`) [See also](https://github.com/NetApp/harvest/issues/931#issuecomment-1083305441).
 
 ## How do I start Harvest in debug mode?
 
