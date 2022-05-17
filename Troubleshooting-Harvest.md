@@ -140,3 +140,36 @@ schedule:
   - instance: 600s
   - data: 300s
 ```
+
+## Prometheus HTTP Service Discovery doesn't work
+
+Some things to check:
+
+- Make sure the Harvest admin node is started via `bin/harvest admin start` and there are no errors printed to the console
+- Make sure your [`harvest.yml`](https://github.com/NetApp/harvest/blob/main/cmd/exporters/prometheus/README.md#enable-http-service-discovery-in-harvest) includes a valid `Admin:` section
+- Ensure `bin/harvest doctor` runs without error. If it does, include the output of `bin/harvest doctor --print` in Slack or your GitHub issue
+- Ensure your `/etc/prometheus/prometheus.yml` has a scrape config with `http_sd_configs` and it points to the admin node's `ip:port`
+- Ensure there are no errors in your poller logs (`/var/log/harvest`) related to the poller publishing its Prometheus port to the admin node. Something like this should help narrow it down: `grep -R -E "error.*poller.go" /var/log/harvest/`
+  * If you see errors like `dial udp 1.1.1.1:80: connect: network is unreachable`, make sure your machine has a default route setup for your main interface
+- If the admin node is running, your `harvest.yml` includes the `Admin:` section, and your pollers are using the Prometheus exporter you should be able to curl the admin node endpoint for a list of running Harvest pollers like this: 
+```
+curl -s -k https://localhost:8887/api/v1/sd | jq .
+[
+  {
+    "targets": [
+      ":12994"
+    ],
+    "labels": {
+      "__meta_poller": "F2240-127-26"
+    }
+  },
+  {
+    "targets": [
+      ":39000"
+    ],
+    "labels": {
+      "__meta_poller": "simple1"
+    }
+  }
+]
+```
