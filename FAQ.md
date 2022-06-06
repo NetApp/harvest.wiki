@@ -136,3 +136,31 @@ cr.netapp.io/harvest   latest    80061bbe1c2c   10 days ago    85.4MB
 prom/prometheus        v2.33.1   e528f02c45a6   3 weeks ago    204MB
 grafana/grafana        8.3.4     4a34578e4374   5 weeks ago    274MB
 ```
+
+## Ports
+
+### What ports does Harvest use?
+
+### Answer
+
+<!-- Mermaid used to create SVG
+graph LR;
+    Poller1->|:443|ONTAP1;
+    Poller2->|:443|ONTAP2;
+    Poller3->|:443|ONTAP3;
+    Prometheus->|:promPort1|Poller1;
+    Prometheus->|:promPort2|Poller2;
+    Prometheus->|:promPort3|Poller3;
+    Grafana->|:9090|Prometheus;
+    Browser->|:3000|Grafana;
+-->
+
+The default ports are shown in the following diagram.
+
+![h](https://user-images.githubusercontent.com/242252/172162362-49909154-623e-4feb-9e13-e9f9f75d2b69.svg)
+
+- Harvest's pollers use ZAPI or REST to communicate with ONTAP on port `443`
+- Each poller exposes the Prometheus port defined in your `harvest.yml` file
+- Prometheus scrapes each poller-exposed Prometheus port (`promPort1`, `promPort2`, `promPort3`)
+- Prometheus's default port is `9090`
+- Grafana's default port is `3000`
