@@ -62,14 +62,13 @@ Use the `--debug` flag when starting a poller. In debug mode, the poller will on
 
 Finally, you can use `--loglevel=1` or `--verbose`, if you want to see a lot of log messages. For even more, you can use `--loglevel=0` or `--trace`.
 
-Example:
+Examples:
 
-`harvest start my_poller --foreground --debug --loglevel=0`
-
-which is equal to:
-
-`harvest start my_poller -fdt`
-
+```
+bin/harvest start $POLLER_NAME --foreground --debug --loglevel=0
+or
+bin/harvest start $POLLER_NAME --loglevel=1 --collectors Zapi --objects Qtree
+```
 
 ## How do I start Harvest in foreground mode?
 See [How do I start Harvest in debug mode?](#how-do-i-start-harvest-in-debug-mode)
