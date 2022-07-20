@@ -5,6 +5,22 @@ As mentioned in [KB article](https://kb.netapp.com/Advice_and_Troubleshooting/Da
 ***
 
 ### TestCase
+
+<details>
+    <summary>Setup Steps</summary>
+
+On client machine
+```
+mount -t nfs 10.193.48.24:/vol_rahul /tmp/foo
+```
+
+Create volume traffic
+```
+rsync -ah --progress /tmp/foo/ /tmp
+```
+    
+</details>
+
 A large file was read from an NFS mounted directory that was created as a flexgroup with six constituents.
 While the file was being copied locally, we compared the read latencies reported by ONTAP via:
 
