@@ -171,3 +171,18 @@ The default ports are shown in the following diagram.
 - Prometheus scrapes each poller-exposed Prometheus port (`promPort1`, `promPort2`, `promPort3`)
 - Prometheus's default port is `9090`
 - Grafana's default port is `3000`
+
+
+## Snapmirror_labels
+
+### Why do my snapmirror_labels have an empty source_node?
+
+### Answer
+
+Snapmirror relationships have a source and destination node. ONTAP however does not expose the source side of that relationship, only the destination side is returned via ZAPI/REST APIs. Because of that, the Prometheus metric named, `snapmirror_labels`, will have an empty `source_node` label. 
+
+The dashboards show the correct value for `source_node` since we join multiple metrics in the Grafana panels to synthesize that information.
+
+In short: don't rely on the `snapmirror_labels` for `source_node` labels. If you need `source_node` you will need to do a similar join as the Snapmirror dashboard does.
+
+See https://github.com/NetApp/harvest/issues/1192 for more information and linked pull requests for REST and ZAPI.
