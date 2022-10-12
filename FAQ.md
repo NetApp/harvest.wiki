@@ -186,3 +186,11 @@ The dashboards show the correct value for `source_node` since we join multiple m
 In short: don't rely on the `snapmirror_labels` for `source_node` labels. If you need `source_node` you will need to do a similar join as the Snapmirror dashboard does.
 
 See https://github.com/NetApp/harvest/issues/1192 for more information and linked pull requests for REST and ZAPI.
+
+## NFS Clients Dashboard
+
+### Why do my NFS Clients Dashboard have no data?
+
+### Answer
+
+NFS Clients dashboard is only available through Rest Collector. This information is not available through Zapi. You must enable the Rest collector in your harvest.yml config and uncomment the nfs_clients.yaml section in your [default.yaml](https://github.com/NetApp/harvest/blob/main/conf/rest/default.yaml) file. 
