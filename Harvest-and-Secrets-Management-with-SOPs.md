@@ -1,6 +1,6 @@
 # Harvest and Secrets Management with SOPs
 
-This is most applicable for 7-mode filers. When using cDOT, it's better to use [ONTAP certificate authentication](https://github.com/NetApp/harvest/blob/main/docs/AuthAndPermissions.md#using-certificate-authentication).
+This is most applicable for 7-mode filers. When using cDOT, it's better to use [ONTAP certificate authentication](https://netapp.github.io/harvest/prepare-cdot-clusters/#using-certificate-authentication).
 
 The idea outlined below is:
 - Setup your `harvest.yml` per normal with username and passwords in the clear. Make sure everything works.
