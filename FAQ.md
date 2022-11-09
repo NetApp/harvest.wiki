@@ -24,7 +24,7 @@ There is a German service provider who is doing this. They have service managers
 ### Question
 What permissions does Harvest need to talk to ONTAP?
 ### Answer
-Permissions, authentication, role based security, and creating a Harvest user are covered [here](https://github.com/NetApp/harvest/blob/main/docs/AuthAndPermissions.md).
+Permissions, authentication, role based security, and creating a Harvest user are covered [here](https://netapp.github.io/harvest/prepare-cdot-clusters/).
 
 ## ONTAP counters are missing
 ### Question
