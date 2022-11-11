@@ -172,3 +172,51 @@ curl -s -k https://localhost:8887/api/v1/sd | jq .
   }
 ]
 ```
+
+## How do I run Harvest commands in NABox?
+
+NABox is a vApp running Alpine Linux and Docker. NABox runs Harvest as a set of Docker containers. That means to execute Harvest commands on NABox, you need to `exec` into the container by following these commands.
+
+1. [ssh into your NABox instance](https://nabox.org/documentation/configuration/)
+
+2. Start bash in the Harvest container
+
+```bash
+docker exec -it $(docker ps -qf "name=nabox-harvest2") /bin/bash
+```
+
+You should see no errors and your prompt will change to something like `root@nabox-harvest2:/app#`
+
+Below are examples of running Harvest commands against a cluster named `umeng-aff300-05-06`. Replace with your cluster name as appropriate.
+
+```bash
+# inside container
+
+> cat /etc/issue
+Debian GNU/Linux 10 \n \l
+
+> cd /netapp-harvest
+bin/harvest version
+harvest version 22.08.0-1 (commit 93db10a) (build date 2022-08-19T09:10:05-0400) linux/amd64
+checking GitHub for latest... you have the latest ✓
+
+# harvest.yml is found at /conf/harvest.yml
+
+> bin/zapi --poller umeng-aff300-05-06 show system
+connected to umeng-aff300-05-06 (NetApp Release 9.9.1P9X3: Tue Apr 19 19:05:24 UTC 2022)
+[results]                                          -                                   *
+  [build-timestamp]                                -                          1650395124
+  [is-clustered]                                   -                                true
+  [version]                                        - NetApp Release 9.9.1P9X3: Tue Apr 19 19:05:24 UTC 2022
+  [version-tuple]                                  -                                   *
+    [system-version-tuple]                         -                                   *
+      [generation]                                 -                                   9
+      [major]                                      -                                   9
+      [minor]                                      -                                   1
+
+bin/zapi -p umeng-aff300-05-06 show data --api environment-sensors-get-iter --max 10000 > env-sensor.xml
+```
+
+The `env-sensor.xml` file will be written to the `/opt/packages/harvest2` directory on the host. 
+
+If needed, you can `scp` that file off NABox and [share](https://github.com/NetApp/harvest/wiki/FAQ#how-do-i-share-sensitive-log-files-with-netapp) it with the Harvest team.
