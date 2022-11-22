@@ -173,11 +173,11 @@ curl -s -k https://localhost:8887/api/v1/sd | jq .
 ]
 ```
 
-## How do I run Harvest commands in NABox?
+## How do I run Harvest commands in NAbox?
 
-NABox is a vApp running Alpine Linux and Docker. NABox runs Harvest as a set of Docker containers. That means to execute Harvest commands on NABox, you need to `exec` into the container by following these commands.
+NAbox is a vApp running Alpine Linux and Docker. NAbox runs Harvest as a set of Docker containers. That means to execute Harvest commands on NAbox, you need to `exec` into the container by following these commands.
 
-1. [ssh into your NABox instance](https://nabox.org/documentation/configuration/)
+1. [ssh into your NAbox instance](https://nabox.org/documentation/configuration/)
 
 2. Start bash in the Harvest container
 
@@ -219,4 +219,4 @@ bin/zapi -p umeng-aff300-05-06 show data --api environment-sensors-get-iter --ma
 
 The `env-sensor.xml` file will be written to the `/opt/packages/harvest2` directory on the host. 
 
-If needed, you can `scp` that file off NABox and [share](https://github.com/NetApp/harvest/wiki/FAQ#how-do-i-share-sensitive-log-files-with-netapp) it with the Harvest team.
+If needed, you can `scp` that file off NAbox and [share](https://github.com/NetApp/harvest/wiki/FAQ#how-do-i-share-sensitive-log-files-with-netapp) it with the Harvest team.
