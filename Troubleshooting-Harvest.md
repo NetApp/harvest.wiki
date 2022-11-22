@@ -182,7 +182,7 @@ NAbox is a vApp running Alpine Linux and Docker. NAbox runs Harvest as a set of 
 2. Start bash in the Harvest container
 
 ```bash
-docker exec -it $(docker ps -qf "name=nabox-harvest2") /bin/bash
+dc exec nabox-harvest2 bash
 ```
 
 You should see no errors and your prompt will change to something like `root@nabox-harvest2:/app#`
