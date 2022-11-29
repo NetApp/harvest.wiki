@@ -220,3 +220,34 @@ bin/zapi -p umeng-aff300-05-06 show data --api environment-sensors-get-iter --ma
 The `env-sensor.xml` file will be written to the `/opt/packages/harvest2` directory on the host. 
 
 If needed, you can `scp` that file off NAbox and [share](https://github.com/NetApp/harvest/wiki/FAQ#how-do-i-share-sensitive-log-files-with-netapp) it with the Harvest team.
+
+## Rest Collector Auth errors?
+
+If you are seeing errors like `User is not authorized` or `not authorized for that command` while using `Rest` Collector. Follow below steps to make sure permissions are set correctly.
+
+1. Verify that user has permissions for relevant authentication method.
+
+`security login show -vserver umeng-aff300-01-02 -user-or-group-name harvest2 -application http`
+
+<img width="920" alt="image" src="https://user-images.githubusercontent.com/25551691/204516041-a3d0f12a-39c8-4e7f-9518-bd2c6f9bad17.png">
+
+
+2. Verify that user has read-only permissions to api.
+
+```
+security login role show -role harvest2-role
+```
+
+<img width="632" alt="image" src="https://user-images.githubusercontent.com/25551691/204516203-19cab916-9219-4323-8b99-562e72b3a958.png">
+
+3. Verify if an entry is present for following command.
+
+```
+vserver services web access show -role harvest3-role -name rest
+```
+
+If It is missing then add an entry with following commands
+
+```
+vserver services web access create -vserver umeng-aff300-01-02 -name rest -role harvest2-role
+```
