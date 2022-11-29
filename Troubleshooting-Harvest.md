@@ -243,7 +243,7 @@ security login role show -role harvest2-role
 3. Verify if an entry is present for following command.
 
 ```
-vserver services web access show -role harvest3-role -name rest
+vserver services web access show -role harvest2-role -name rest
 ```
 
 If It is missing then add an entry with following commands
