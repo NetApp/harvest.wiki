@@ -227,7 +227,7 @@ If you are seeing errors like `User is not authorized` or `not authorized for th
 
 1. Verify that user has permissions for relevant authentication method.
 
-`security login show -vserver umeng-aff300-01-02 -user-or-group-name harvest2 -application http`
+`security login show -vserver ROOT_VSERVER -user-or-group-name harvest2 -application http`
 
 <img width="920" alt="image" src="https://user-images.githubusercontent.com/25551691/204516041-a3d0f12a-39c8-4e7f-9518-bd2c6f9bad17.png">
 
