@@ -251,3 +251,15 @@ If It is missing then add an entry with following commands
 ```
 vserver services web access create -vserver umeng-aff300-01-02 -name rest -role harvest2-role
 ```
+
+## Why do I have gaps in my dashboards?
+
+Here are possible reasons and things to check:
+
+* Prometheus `scrape_interval` found via (http://$promIP:9090/config)
+* Prometheus log files
+* Harvest collector scrape interval check your:
+  * `conf/zapi/default.yaml` - default for config is 3m
+  * `conf/zapiperf/default.yaml` - default of perf is 1m
+* Check you poller logs for any errors or lag messages
+* When using VictoriaMetrics, make sure your Prometheus exporter config includes `sort_labels: true`, since VictoriaMetrics will mark series stale if the label order changes between polls.
