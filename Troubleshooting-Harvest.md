@@ -262,4 +262,4 @@ Here are possible reasons and things to check:
   * `conf/zapi/default.yaml` - default for config is 3m
   * `conf/zapiperf/default.yaml` - default of perf is 1m
 * Check you poller logs for any errors or lag messages
-* When using VictoriaMetrics, make sure your Prometheus exporter config includes `sort_labels: true`, since VictoriaMetrics will mark series stale if the label order changes between polls.
+* When using [VictoriaMetrics](https://discord.com/channels/855068651522490400/1087312484215566426/1087356045531303936), make sure your Prometheus exporter config includes `sort_labels: true`, since VictoriaMetrics will mark series stale if the label order changes between polls.
