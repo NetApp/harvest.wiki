@@ -106,7 +106,7 @@ Increase the `client_timeout` value by adding a `client_timeout` line at the beg
 
 ```yaml
 # increase the timeout to 60 seconds
-client_timeout: 60
+client_timeout: 60s
 ```
 
 #### `batch_size`
