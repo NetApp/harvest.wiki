@@ -197,6 +197,8 @@ See https://github.com/NetApp/harvest/issues/1192 for more information and linke
 
 NFS Clients dashboard is only available through Rest Collector. This information is not available through Zapi. You must enable the Rest collector in your harvest.yml config and uncomment the nfs_clients.yaml section in your [default.yaml](https://github.com/NetApp/harvest/blob/main/conf/rest/default.yaml) file. 
 
+**Note:** Enabling nfs_clients.yaml may slow down data collection.
+
 ## File Analytics Dashboard
 
 ### Why do my File Analytics Dashboard have no data?
