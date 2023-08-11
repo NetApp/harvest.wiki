@@ -265,3 +265,5 @@ Here are possible reasons and things to check:
 * When using [VictoriaMetrics](https://discord.com/channels/855068651522490400/1087312484215566426/1087356045531303936), make sure your Prometheus exporter config includes `sort_labels: true`, since VictoriaMetrics will mark series stale if the label order changes between polls.
 
 ## Why do I have Volume Sis Stat panel empty in Volume dashboard?
+
+This panel requires ONTAP 9.12+ and the APIs are only available via REST. Enable the REST collector in your `harvest.yml` config.
