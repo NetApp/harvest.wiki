@@ -267,3 +267,7 @@ Here are possible reasons and things to check:
 ## Why do I have Volume Sis Stat panel empty in Volume dashboard?
 
 This panel requires ONTAP 9.12+ and the APIs are only available via REST. Enable the REST collector in your `harvest.yml` config.
+
+## Collect Harvest Logs
+
+Refer [Collecting-Logs](https://github.com/NetApp/harvest/wiki/Collecting-Logs)
