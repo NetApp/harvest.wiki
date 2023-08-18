@@ -41,13 +41,13 @@ sops --encrypt --age public-key-from-step-4 harvest.yml > harvest.enc.yml
 
 6. Start Harvest via sops
 
-There are several ways to [use the encrypted file](https://github.com/mozilla/sops#218passing-secrets-to-other-processes). You can use an in-memory FIFO or temporary file. Both the examples below use FIFO
+There are several ways to [use the encrypted file](https://github.com/mozilla/sops#218passing-secrets-to-other-processes). You can use an in-memory FIFO or temporary file. Both the examples below use `--no-fifo`
 
 ```bash 
-sops exec-file harvest.enc.yml 'HARVEST_CONFIG={} bin/harvest start'
+sops exec-file --no-fifo harvest.enc.yml 'HARVEST_CONFIG={} bin/harvest start'
 
 # Launch a shell with the TMPFILE variable pointing to the decrypted harvest.yml
-sops exec-file harvest.enc.yml 'TMPFILE={} bash'
+sops exec-file --no-fifo harvest.enc.yml 'TMPFILE={} bash'
     # now inside the exec-ed shell you can use harvest as normal with --config
 bin/harvest --config $TMPFILE start|stop|status
 ```
