@@ -206,3 +206,18 @@ NFS Clients dashboard is only available through Rest Collector. This information
 ### Answer
 
 This dashboard requires ONTAP 9.8+ and the APIs are only available via REST. Please enable the REST collector in your harvest config. To collect and display usage data such as capacity analytics, you need to enable File System Analytics on a volume. Please see https://docs.netapp.com/us-en/ontap/task_nas_file_system_analytics_enable.html for more details.
+
+## FlexGroup Dashboard
+
+### Why do my FlexGroup Dashboard have no data?
+
+### Answer
+
+FlexGroup dashboard requires FlexGroup Constituents counters enabled in volume templates. They are disabled by default because they typically slow down data collection due to a high number of constituents metrics. You must modify the `include_constituents` flag to `true` in below volume.yaml templates:
+- conf/rest/9.12.0/volume.yaml
+- conf/restperf/9.12.0/volume.yaml
+- conf/zapi/cdot/9.8.0/volume.yaml
+- conf/zapiperf/cdot/9.8.0/volume.yaml
+
+**Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
+
