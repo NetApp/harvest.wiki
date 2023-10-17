@@ -213,11 +213,11 @@ This dashboard requires ONTAP 9.8+ and the APIs are only available via REST. Ple
 
 ### Answer
 
-FlexGroup dashboard requires FlexGroup Constituents counters enabled in volume templates. They are disabled by default because they typically slow down data collection due to a high number of constituents metrics. You must modify the `include_constituents` flag to `true` in below volume.yaml templates:
-- conf/rest/9.12.0/volume.yaml
-- conf/restperf/9.12.0/volume.yaml
-- conf/zapi/cdot/9.8.0/volume.yaml
-- conf/zapiperf/cdot/9.8.0/volume.yaml
+FlexGroup dashboard requires FlexGroup Constituents counters enabled in volume templates. They are disabled by default because they typically slow down data collection due to a high number of constituents metrics. You must extend the below volume.yaml templates with the `include_constituents` flag to `true`:
+- conf/rest/9.12.0/volume.yaml  [how to extend Rest volume.yaml](https://gist.github.com/Hardikl/fe37926b5ea70475ed65f4deeab182fc)
+- conf/restperf/9.12.0/volume.yaml   [how to extend RestPerf volume.yaml](https://gist.github.com/Hardikl/2b6d4001be2fba23571b4d541fceb077)
+- conf/zapi/cdot/9.8.0/volume.yaml  [how to extend Zapi volume.yaml](https://gist.github.com/Hardikl/ccab26c7f923fd3b3d489fca2c475d64)
+- conf/zapiperf/cdot/9.8.0/volume.yaml  [how to extend ZapiPerf volume.yaml](https://gist.github.com/Hardikl/5b435877fc3994e7bc394debf89abd5b)
 
 **Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
 
