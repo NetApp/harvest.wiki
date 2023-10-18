@@ -214,10 +214,10 @@ This dashboard requires ONTAP 9.8+ and the APIs are only available via REST. Ple
 ### Answer
 
 FlexGroup dashboard requires FlexGroup Constituents counters enabled in volume templates. They are disabled by default because they typically slow down data collection due to a high number of constituents metrics. You must extend the below volume.yaml templates with the `include_constituents` flag to `true`:
-- conf/rest/9.12.0/volume.yaml  [how to extend Rest volume.yaml](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-rest-volume-template)
-- conf/restperf/9.12.0/volume.yaml   [how to extend RestPerf volume.yaml](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-restperf-volume-template)
-- conf/zapi/cdot/9.8.0/volume.yaml  [how to extend Zapi volume.yaml](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapi-volume-template)
-- conf/zapiperf/cdot/9.8.0/volume.yaml  [how to extend ZapiPerf volume.yaml](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapiperf-volume-template)
+- conf/rest/9.12.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-rest-volume-template-1) installation,   for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-rest-volume-template) installation
+- conf/restperf/9.12.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-restperf-volume-template-1) installation, for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-restperf-volume-template) installation
+- conf/zapi/cdot/9.8.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapi-volume-template-1) installation,   for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapi-volume-template) installation
+- conf/zapiperf/cdot/9.8.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapiperf-volume-template-1) installation, for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapiperf-volume-template) installation
 
 **Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
 
