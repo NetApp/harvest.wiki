@@ -4,7 +4,7 @@ You must extend all the volume.yaml templates with the `include_constituents` fl
 
 **Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
 
-## Extend Rest volume.yaml template
+## Extend Rest volume template
 
 We are going to create a new template and add it to your `custom.yaml`. In the commands below, Harvest is installed in `/opt/harvest`. Adjust as needed.
 
@@ -156,7 +156,7 @@ export_options:
 
 5. Restart Harvest
 
-## Extend RestPerf volume.yaml template
+## Extend RestPerf volume template
 
 We are going to create a new template and add it to your `custom.yaml`. In the commands below, Harvest is installed in `/opt/harvest`. Adjust as needed.
 
@@ -247,7 +247,7 @@ export_options:
 
 5. Restart Harvest
 
-## Extend Zapi volume.yaml template
+## Extend Zapi volume template
 
 We are going to create a new template and add it to your `custom.yaml`. In the commands below, Harvest is installed in `/opt/harvest`. Adjust as needed.
 
@@ -272,7 +272,7 @@ plugins:
 
 5. Restart Harvest
 
-## Extend ZapiPerf volume.yaml template
+## Extend ZapiPerf volume template
 
 We are going to create a new template and add it to your `custom.yaml`. In the commands below, Harvest is installed in `/opt/harvest`. Adjust as needed.
 
