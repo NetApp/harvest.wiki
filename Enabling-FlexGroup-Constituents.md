@@ -300,22 +300,25 @@ plugins:
 
 
 ## For NABox Installation:
+
 ### Extend Rest volume template
 
-We are going to create a new template and add it to your `custom.yaml`. In the commands below, Harvest is installed in `/opt/harvest`. Adjust as needed.
+We are going to create a new template. In the commands below, Harvest is installed in `/opt/harvest2-conf`. Adjust as needed.
 
-1. Edit `vi /opt/harvest/conf/rest/custom.yaml`
+1. Add file `vi /opt/harvest2-conf/conf/rest/custom_volume_flexgroup.yaml`
 
-2. Add below content to this file. If `custom.yaml` already exists then add the `Volume` line under the `Objects:` section.
+2. Add below content to this file.
 
 ```yaml
+collector:          Rest
 objects:
-  Volume: custom_volume.yaml
+  Volume:
+    - custom_volume_flexgroup.yaml
 ```
 
-3. Create the `custom_volume.yaml` file `vi /opt/harvest/conf/rest/9.12.0/custom_volume.yaml`
+3. Create the `custom_volume_flexgroup.yaml` file `vi /opt/harvest2-conf/conf/rest/9.12.0/custom_volume_flexgroup.yaml`
 
-4. Copy existing /opt/harvest/conf/rest/9.12.0/volume.yaml template and changed the flag `include_constituents: true` and save.
+4. Copy existing /opt/harvest2-conf/conf/rest/9.12.0/volume.yaml template and changed the flag `include_constituents: true` and save.
 
 ```yaml
 name:                     Volume
@@ -454,20 +457,22 @@ export_options:
 
 ### Extend RestPerf volume template
 
-We are going to create a new template and add it to your `custom.yaml`. In the commands below, Harvest is installed in `/opt/harvest`. Adjust as needed.
+We are going to create a new template. In the commands below, Harvest is installed in `/opt/harvest2-conf`. Adjust as needed.
 
-1. Edit `vi /opt/harvest/conf/restperf/custom.yaml`
+1. Edit `vi /opt/harvest2-conf/conf/restperf/custom_volume_flexgroup.yaml`
 
-2. Add below content to this file. If `custom.yaml` already exists then add the `Volume` line under the `Objects:` section.
+2. Add below content to this file.
 
 ```yaml
+collector:          RestPerf
 objects:
-  Volume: custom_volume.yaml
+  Volume:
+    - custom_volume_flexgroup.yaml
 ```
 
-3. Create the `custom_volume.yaml` file `vi /opt/harvest/conf/restperf/9.12.0/custom_volume.yaml`
+3. Create the `custom_volume_flexgroup.yaml` file `vi /opt/harvest2-conf/conf/restperf/9.12.0/custom_volume_flexgroup.yaml`
 
-4. Copy existing /opt/harvest/conf/restperf/9.12.0/volume.yaml template and changed the flag `include_constituents: true` and save.
+4. Copy existing /opt/harvest2-conf/conf/restperf/9.12.0/volume.yaml template and changed the flag `include_constituents: true` and save.
 
 ```yaml
 
