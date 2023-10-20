@@ -268,6 +268,10 @@ Here are possible reasons and things to check:
 
 This panel requires ONTAP 9.12+ and the APIs are only available via REST. Enable the REST collector in your `harvest.yml` config.
 
+## Why do I have FC ports with Fabric detail table empty in Network dashboard?
+
+This panel requires ONTAP 9.6+ and the APIs are only available via REST. Enable the REST collector in your `harvest.yml` config.
+
 ## Collect Harvest Logs
 
 Refer [Collecting-Logs](https://github.com/NetApp/harvest/wiki/Collecting-Logs)
