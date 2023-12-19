@@ -81,7 +81,7 @@ umeng_harvest_vol1__0001 umeng-aff300-05-svm1    538  193   329     4 12487383 1
 
 ### QOS Volume Read Latency Metric
 
-The `qos_volume_latency` metric is collected by `conf/zapiperf/cdot/9.8.0/workload_volume.yaml` template and closely matches what ONTAP reports via the CLI command `qos statistics volume latency show -volume umeng_harvest_vol1 -iterations 10 -vserver umeng-aff300-05-svm1`
+The `qos_latency` metric is collected by `conf/zapiperf/cdot/9.8.0/workload_volume.yaml` template and closely matches what ONTAP reports via the CLI command `qos statistics volume latency show -volume umeng_harvest_vol1 -iterations 10 -vserver umeng-aff300-05-svm1`
 
 #### Perf Zapi Output
 
