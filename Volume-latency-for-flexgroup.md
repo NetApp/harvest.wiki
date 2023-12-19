@@ -85,7 +85,7 @@ The `qos_latency` metric is collected by `conf/zapiperf/cdot/9.8.0/workload_volu
 
 #### Perf Zapi Output
 
-![image](https://user-images.githubusercontent.com/25551691/228261857-629484a0-2d03-4052-9d51-08a80b65ad34.png)
+![image](https://github.com/NetApp/harvest/assets/25551691/e8bf266e-a296-48e8-ac57-cb7c87493e72)
 
 #### ONTAP CLI Output
 
