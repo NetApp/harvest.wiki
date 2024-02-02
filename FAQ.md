@@ -149,31 +149,7 @@ grafana/grafana        8.3.4     4a34578e4374   5 weeks ago    274MB
 
 ### Answer
 
-<!-- Mermaid used to create SVG
-
-https://mermaid-js.github.io/mermaid-live-editor/edit#pako:eNp90MGKwjAQgOFXkTkrpI0XIywou3gRLbsecxnMVAtNU6YJy2J8982WlKUXc0r4vyEwD7g6Q6DgxtjfF5_Hre4W6VSubYmL1eotqvVaxvPpsquKWSznsZxFOY9yiuws-TuFYex9elaOfRHzf69ZmVn5msnMpk8PjDV2OJqN2Ij4P5fFnt33QDwKKYSIeSRlWIIlttiYtKTHH9eQRi1pUOlqqMbQeg26eyYaeoOePkzjHYOqsR1oCRi8-_rprqA8B5rQe4Np5zar5y8B_YDH
-
-graph LR;
-    Poller1->|:443|ONTAP1;
-    Poller2->|:443|ONTAP2;
-    Poller3->|:443|ONTAP3;
-    Prometheus->|:promPort1|Poller1;
-    Prometheus->|:promPort2|Poller2;
-    Prometheus->|:promPort3|Poller3;
-    Grafana->|:9090|Prometheus;
-    Browser->|:3000|Grafana;
--->
-
-The default ports are shown in the following diagram.
-
-![h](https://user-images.githubusercontent.com/242252/172162362-49909154-623e-4feb-9e13-e9f9f75d2b69.svg)
-
-- Harvest's pollers use ZAPI or REST to communicate with ONTAP on port `443`
-- Each poller exposes the Prometheus port defined in your `harvest.yml` file
-- Prometheus scrapes each poller-exposed Prometheus port (`promPort1`, `promPort2`, `promPort3`)
-- Prometheus's default port is `9090`
-- Grafana's default port is `3000`
-
+[Port Map](https://netapp.github.io/harvest/nightly/concepts/#port-map)
 
 ## Snapmirror_labels
 
