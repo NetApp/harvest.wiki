@@ -276,6 +276,10 @@ This panel requires ONTAP 9.6+ and the APIs are only available via REST. Enable 
 
 The APIs for this panel are only available via ZapiPerf. Enable the ZapiPerf collector in your `harvest.yml` config.
 
+## Why do I have MetroCluster Diagnostics panel empty in MetroCluster dashboard?
+
+This panel requires ONTAP 9.12+ and `MetroclusterCheck` counter template, This template is disabled by default. The APIs are only available via REST. You must enable the REST collector in your `harvest.yml` config and enable the `MetroclusterCheck` counter in `$HARVEST/conf/rest/default.yaml`.  
+
 ## Collect Harvest Logs
 
 Refer [Collecting-Logs](https://github.com/NetApp/harvest/wiki/Collecting-Logs)
