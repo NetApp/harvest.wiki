@@ -283,3 +283,29 @@ This panel requires ONTAP 9.12+. The APIs are only available via REST. You must 
 ## Collect Harvest Logs
 
 Refer [Collecting-Logs](https://github.com/NetApp/harvest/wiki/Collecting-Logs)
+
+## How do I increase the logging limit in NAbox?
+
+ssh into NAbox and increase `max-size` and/or `max-file` of `/etc/docker/daemon.json` file.
+
+```bash
+# cat /etc/docker/daemon.json
+{
+    "data-root": "/opt/docker",
+    "insecure-registries": [
+      "registry.lab"
+    ],
+    "log-driver": "local",
+    "log-opts": {
+        "max-size": "200m",
+        "max-file": "5"
+    },
+    "bridge": "none"
+}
+```
+
+After editing the file, restart docker
+
+```bash
+service docker restart
+```
