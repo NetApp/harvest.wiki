@@ -197,3 +197,27 @@ FlexGroup dashboard requires FlexGroup Constituents counters enabled in volume t
 
 **Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
 
+## NABox Grafana token is missing
+
+### The reset dashboard button does not work in NABox and my `nabox-harvest2` logs contain `API token` errors
+
+### Answer
+
+Check that your `harvest.yml` has a Tools `grafana_api_token` defined by running
+
+```bash
+dc exec -w /conf nabox-harvest2 /netapp-harvest/bin/harvest doctor --print | grep grafana_api_token
+```
+
+If nothing is printed, your Harvest config file is missing the `grafana_api_token` and you need to ask NAbox to recreate it.
+
+To fix:
+
+1. [Change the admin password](https://nabox.org/documentation/configuration/#admin-password) of NABox to `Netapp01`
+2. ssh into your nabox instance and run
+```bash
+# Tell NAbox to recreate the grafana_api_token
+rm /opt/secrets/harvest-grafana
+dc stop nabox-api
+```
+3. [Change the admin password](https://nabox.org/documentation/configuration/#admin-password) to something more secure
