@@ -175,16 +175,6 @@ NFS Clients dashboard is only available through Rest Collector. This information
 
 **Note:** Enabling nfs_clients.yaml may slow down data collection.
 
-## Qtree Dashboard
-
-### Why do my Qtree Dashboard Highlights section have no data?
-
-### Answer
-
-You must enable the ZapiPerf or RestPerf collector in your harvest.yml config and uncomment the qtree.yaml section in your [restperf/default.yaml](https://github.com/NetApp/harvest/blob/main/conf/restperf/default.yaml) file or [zapiperf/default.yaml](https://github.com/NetApp/harvest/blob/main/conf/zapiperf/default.yaml) file. 
-
-**Note:** Enabling qtree.yaml may slow down data collection.
-
 ## File Analytics Dashboard
 
 ### Why do my File Analytics Dashboard have no data?
