@@ -54,9 +54,9 @@ These are the links where this logic would be used in all perf collectors .
 
 
 ### 3. Special case as applying minimum number of iops as threshold
-- https://github.com/NetApp/harvest/blob/9d2818989352fcfd01977fbd7296798c5bb59468/pkg/matrix/matrix.go#L476
+There are some special case for thresholds while calculating the latencies where `minimumBase` value would not help because there would be some objects like `ontaps3_svm` and few latency metrics like `optimal_point_latency` and `scan_latency` where base counter would be always has a few IOPS. So, intentionally we have made `minimumBase` as 0 to ensure it should proceed further and calculate the latencies appropriately.
 
-
+This is the [link](https://github.com/NetApp/harvest/blob/9d2818989352fcfd01977fbd7296798c5bb59468/pkg/matrix/matrix.go#L476) where this logic would be used in Harvest codeflow.
 
 ### 4. Comparison of Prometheus and/or Grafana, ONTAP CLI statistics, PAS, and System Manager screenshots for the same time period
 
