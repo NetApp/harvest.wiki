@@ -60,7 +60,62 @@ This is the [link](https://github.com/NetApp/harvest/blob/9d2818989352fcfd01977f
 
 ### 4. Comparison of Prometheus and/or Grafana, ONTAP CLI statistics, PAS, and System Manager screenshots for the same time period
 
+Prometheus:
+<img width="1768" alt="image" src="https://github.com/user-attachments/assets/443c47a5-bcc5-4f73-ab5e-8f082c9a2d3f" />
 
+
+Grafana:
+<img width="1394" alt="image" src="https://github.com/user-attachments/assets/6b677c7e-c313-4b9e-aeb4-4725dee5d800" />
+
+<img width="1723" alt="image" src="https://github.com/user-attachments/assets/fee66385-d3b7-43d3-823a-73ad37e5fe78" />
+
+
+ONTAP CLI:
+```
+umeng-aff300-01-02::> statistics volume show -interval 60 -iterations 10 -max 25 -volume osc_vol01
+
+umeng-aff300-01-02 : 2/4/2025 22:48:52
+                                                                            
+                            *Total Read Write Other      Read Write Latency 
+   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
+--------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
+osc_vol01     osc     test1   3732 3007     0   723 197101255     0      66 
+
+umeng-aff300-01-02 : 2/4/2025 22:49:51
+osc_vol01     osc     test1   5988 5741     0   244 376288846     0      46 
+
+umeng-aff300-01-02 : 2/4/2025 22:50:50
+                                                                            
+                            *Total Read Write Other      Read Write Latency 
+   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
+--------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
+osc_vol01     osc     test1   6195 5560     0   634 364411261     0      57 
+
+umeng-aff300-01-02 : 2/4/2025 22:51:50
+osc_vol01     osc     test1   6082 5506     0   574 360875076     0      57 
+
+umeng-aff300-01-02 : 2/4/2025 22:52:49
+                                                                            
+                            *Total Read Write Other      Read Write Latency 
+   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
+--------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
+osc_vol01     osc     test1   5327 4540     0   786 297565652     0      55 
+
+umeng-aff300-01-02 : 2/4/2025 22:53:48
+osc_vol01     osc     test1   4453 3587     0   864 235095404     0      45 
+
+umeng-aff300-01-02 : 2/4/2025 22:54:47
+                                                                            
+                            *Total Read Write Other      Read Write Latency 
+   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
+--------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
+osc_vol01     osc     test1   4537 3660     0   874 239907301     0      45 
+
+```
+
+System Manager:
+
+<img width="873" alt="image" src="https://github.com/user-attachments/assets/711ab25f-ac26-4c3c-a40f-62bedc53b21c" />
 
 
 
