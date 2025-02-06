@@ -59,63 +59,67 @@ There are some special case for thresholds while calculating the latencies where
 This is the [link](https://github.com/NetApp/harvest/blob/9d2818989352fcfd01977fbd7296798c5bb59468/pkg/matrix/matrix.go#L476) where this logic would be used in Harvest codeflow.
 
 ### 4. Comparison of Prometheus and/or Grafana, ONTAP CLI statistics, PAS, and System Manager screenshots for the same time period
+This is the detail of latencies of the workload `osc_vol01-wid33577` at the same time interval and compared between Prometheus, Grafana, ONTAP CLI, PAS, System Manager. 
+read latency values would be range between `250-450µs`, write latency is `0µs`.
 
-Prometheus:
-<img width="1768" alt="image" src="https://github.com/user-attachments/assets/443c47a5-bcc5-4f73-ab5e-8f082c9a2d3f" />
+**Prometheus**:
 
+`qos_read_latency`:
+<img width="1774" alt="image" src="https://github.com/user-attachments/assets/40728a16-7464-4ce3-8542-97dfb328b793" />
 
-Grafana:
-<img width="1394" alt="image" src="https://github.com/user-attachments/assets/6b677c7e-c313-4b9e-aeb4-4725dee5d800" />
+`qos_write_latency`:
+<img width="1770" alt="image" src="https://github.com/user-attachments/assets/da0add09-2930-4818-b106-90d2f7ec4c95" />
 
-<img width="1723" alt="image" src="https://github.com/user-attachments/assets/fee66385-d3b7-43d3-823a-73ad37e5fe78" />
+`qos_latency`:
+<img width="1779" alt="image" src="https://github.com/user-attachments/assets/5bc01a44-bff9-4b35-8110-e54d319bee35" />
 
+**Grafana**:
 
-ONTAP CLI:
-```
-umeng-aff300-01-02::> statistics volume show -interval 60 -iterations 10 -max 25 -volume osc_vol01
+This is from `Volume` dashboard
+<img width="1732" alt="image" src="https://github.com/user-attachments/assets/a9f15c30-54d9-416f-b519-37eb9d9eb665" />
 
-umeng-aff300-01-02 : 2/4/2025 22:48:52
-                                                                            
-                            *Total Read Write Other      Read Write Latency 
-   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
---------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
-osc_vol01     osc     test1   3732 3007     0   723 197101255     0      66 
+This is from `Workload` dashboard which is exactly same as above
+<img width="1723" alt="image" src="https://github.com/user-attachments/assets/1006a6c6-3ea3-4395-8981-1d5d117212d0" />
 
-umeng-aff300-01-02 : 2/4/2025 22:49:51
-osc_vol01     osc     test1   5988 5741     0   244 376288846     0      46 
-
-umeng-aff300-01-02 : 2/4/2025 22:50:50
-                                                                            
-                            *Total Read Write Other      Read Write Latency 
-   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
---------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
-osc_vol01     osc     test1   6195 5560     0   634 364411261     0      57 
-
-umeng-aff300-01-02 : 2/4/2025 22:51:50
-osc_vol01     osc     test1   6082 5506     0   574 360875076     0      57 
-
-umeng-aff300-01-02 : 2/4/2025 22:52:49
-                                                                            
-                            *Total Read Write Other      Read Write Latency 
-   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
---------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
-osc_vol01     osc     test1   5327 4540     0   786 297565652     0      55 
-
-umeng-aff300-01-02 : 2/4/2025 22:53:48
-osc_vol01     osc     test1   4453 3587     0   864 235095404     0      45 
-
-umeng-aff300-01-02 : 2/4/2025 22:54:47
-                                                                            
-                            *Total Read Write Other      Read Write Latency 
-   Volume Vserver Aggregate    Ops  Ops   Ops   Ops     (Bps) (Bps)    (us) 
---------- ------- --------- ------ ---- ----- ----- --------- ----- ------- 
-osc_vol01     osc     test1   4537 3660     0   874 239907301     0      45 
+**ONTAP CLI**:
 
 ```
+umeng-aff300-01-02::> qos statistics volume latency show -volume osc_vol01 -iterations 10 -vserver osc
+Workload            ID    Latency    Network    Cluster       Data       Disk    QoS Max    QoS Min      NVRAM      Cloud  FlexCache    SM Sync         VA     AVSCAN 
+--------------- ------ ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- 
+-total-              -   562.00us    58.00us        0ms   504.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+osc_vol01-wid..  33577   565.00us    58.00us        0ms   507.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -   422.00us    60.00us        0ms   362.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+osc_vol01-wid..  33577   421.00us    60.00us        0ms   361.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -   526.00us    55.00us     1.00us   470.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+osc_vol01-wid..  33577   531.00us    55.00us        0ms   476.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -   522.00us    57.00us        0ms   465.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+osc_vol01-wid..  33577   522.00us    57.00us        0ms   465.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -   572.00us    65.00us        0ms   493.00us        0ms        0ms        0ms        0ms        0ms    14.00us        0ms        0ms        0ms 
+osc_vol01-wid..  33577   508.00us    57.00us        0ms   451.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -   447.00us    71.00us    89.00us   286.00us        0ms        0ms        0ms        0ms        0ms     1.00us        0ms        0ms        0ms 
+osc_vol01-wid..  33577   444.00us    59.00us        0ms   385.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -   399.00us    71.00us   107.00us   221.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+osc_vol01-wid..  33577   381.00us    59.00us        0ms   322.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -     2.57ms    54.00us    79.00us     2.19ms        0ms        0ms        0ms        0ms        0ms   244.00us        0ms        0ms        0ms 
+osc_vol01-wid..  33577   469.00us    58.00us        0ms   411.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -     3.32ms    75.00us     1.00us     2.49ms        0ms        0ms        0ms        0ms        0ms   754.00us        0ms        0ms        0ms 
+osc_vol01-wid..  33577   525.00us    54.00us        0ms   471.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+-total-              -     3.36ms    78.00us        0ms     2.34ms        0ms        0ms        0ms        0ms        0ms   942.00us        0ms        0ms        0ms 
+osc_vol01-wid..  33577   506.00us    55.00us        0ms   451.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
+```
 
-System Manager:
+**PAS**:
 
-<img width="873" alt="image" src="https://github.com/user-attachments/assets/711ab25f-ac26-4c3c-a40f-62bedc53b21c" />
+`read_latency`:
+<img width="1759" alt="image" src="https://github.com/user-attachments/assets/dd0b0fd0-b1c7-4169-b24c-0c238f1fcdc6" />
 
+`write_latency`:
+<img width="1774" alt="image" src="https://github.com/user-attachments/assets/f9bdb86d-76c1-49e7-99cd-f58b85f61ead" />
 
+`other_latency`:
+<img width="1778" alt="image" src="https://github.com/user-attachments/assets/648f811f-82e6-4452-9755-6acd12105342" />
 
+**System Manager**:
+
+<img width="877" alt="image" src="https://github.com/user-attachments/assets/5fdcc2f1-dd08-424f-9ec2-7cd2c6bb83e0" />
