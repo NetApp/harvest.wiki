@@ -299,7 +299,7 @@ plugins:
 5. Restart Harvest
 
 
-## For NABox Installation:
+## For NABox 3 Installation:
 
 ### Extend Rest volume template
 
