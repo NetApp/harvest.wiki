@@ -58,7 +58,7 @@ There are some special case for thresholds while calculating the latencies where
 
 This is the [link](https://github.com/NetApp/harvest/blob/9d2818989352fcfd01977fbd7296798c5bb59468/pkg/matrix/matrix.go#L476) where this logic would be used in Harvest codeflow.
 
-### 4. Comparison of Prometheus and/or Grafana, ONTAP CLI statistics, PAS, and System Manager screenshots for the same time period
+### 4. Comparison of Prometheus, Grafana, ONTAP CLI statistics, PAS, and System Manager screenshots for the same time period
 This is the detail of latencies of the workload `osc_vol01-wid33577` at the same time interval and compared between Prometheus, Grafana, ONTAP CLI, PAS, System Manager. 
 read latency values would be range between `250-450µs`, write latency is `0µs`.
 
