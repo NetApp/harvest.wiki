@@ -82,9 +82,19 @@ This is from `Workload` dashboard which is exactly same as above
 <img width="1723" alt="image" src="https://github.com/user-attachments/assets/1006a6c6-3ea3-4395-8981-1d5d117212d0" />
 
 **ONTAP CLI**:
+```
+qos statistics volume latency show -volume osc_vol01 -iterations 10 -vserver osc -interval 60
+```
+**NOTES**: 
+- prometheus is in different timezone to cluster hence the time difference in image vs cli
+- the `qos statistic` command won't print anything for workloads without activity
+- this command updates every minute - rows at the top happen before rows at the bottom (time flows down)
+- these values match closely with the Perf ZAPI values shown in Prometheus above 
+
+Below are the first three minutes of output from the CLI. We're interested in the latency, which is the third column. As you can see, the latency of range between `250-450(µs)` microseconds and corresponds to the graph above collected by Harvest. 
 
 ```
-umeng-aff300-01-02::> qos statistics volume latency show -volume osc_vol01 -iterations 10 -vserver osc
+umeng-aff300-01-02::> qos statistics volume latency show -volume osc_vol01 -iterations 10 -vserver osc -interval 60
 Workload            ID    Latency    Network    Cluster       Data       Disk    QoS Max    QoS Min      NVRAM      Cloud  FlexCache    SM Sync         VA     AVSCAN 
 --------------- ------ ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- 
 -total-              -   562.00us    58.00us        0ms   504.00us        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms        0ms 
@@ -123,3 +133,5 @@ osc_vol01-wid..  33577   506.00us    55.00us        0ms   451.00us        0ms   
 **System Manager**:
 
 <img width="877" alt="image" src="https://github.com/user-attachments/assets/5fdcc2f1-dd08-424f-9ec2-7cd2c6bb83e0" />
+
+![image](https://github.com/user-attachments/assets/ca09f14b-0892-46cd-b035-5dce272e0481)
