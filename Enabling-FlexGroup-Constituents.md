@@ -601,3 +601,129 @@ plugins:
 ```
 
 5. Restart Harvest via `dc restart` command.
+
+
+## For NABox 4 Installation:
+> :warning: **Note:**  
+**Prerequisite:** ssh to NABox via [admin](https://nabox.org/documentation/configuration/) 
+Create relevant directories if they don't exist. You need to run these commands in `sudo bash`
+
+### Extend Rest volume template
+
+We are going to create a new template. In the commands below, Harvest is installed in `/etc/nabox/harvest`. Adjust as needed.
+
+1. Add file `vi /etc/nabox/harvest/user/rest/custom.yaml`
+
+2. Add below content to this file.
+
+```yaml
+collector:          Rest
+objects:
+  Volume:
+    - custom_volume_flexgroup.yaml
+```
+
+3. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/rest/9.12.0/` folder copy from `/data/packages/harvest/conf/rest/9.12.0/volume.yaml` and changed the flag `include_constituents: true`.
+
+```sh
+mkdir -p /etc/nabox/harvest/user/rest/9.12.0
+cp /data/packages/harvest/conf/rest/9.12.0/volume.yaml /etc/nabox/harvest/user/rest/9.12.0/custom_volume_flexgroup.yaml
+sed -i 's/^      include_constituents: false/      include_constituents: true/' /etc/nabox/harvest/user/rest/9.12.0/custom_volume_flexgroup.yaml
+```
+
+4. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/rest/9.14.0/` folder copy from `/data/packages/harvest/conf/rest/9.14.0/volume.yaml` and changed the flag `include_constituents: true`.
+
+```sh
+mkdir -p /etc/nabox/harvest/user/rest/9.14.0
+cp /data/packages/harvest/conf/rest/9.14.0/volume.yaml /etc/nabox/harvest/user/rest/9.14.0/custom_volume_flexgroup.yaml
+sed -i 's/^      include_constituents: false/      include_constituents: true/' /etc/nabox/harvest/user/rest/9.14.0/custom_volume_flexgroup.yaml
+```
+
+5. Restart Harvest via `dc restart` command.
+
+### Extend RestPerf volume template
+
+We are going to create a new template. In the commands below, Harvest is installed in `/etc/nabox/harvest`. Adjust as needed.
+
+1. Add a file `vi /etc/nabox/harvest/user/restperf/custom.yaml`
+
+2. Add below content to this file.
+
+```yaml
+collector:          RestPerf
+objects:
+  Volume:
+    - custom_volume_flexgroup.yaml
+```
+
+3. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/restperf/9.12.0/` folder copy from `/data/packages/harvest/conf/restperf/9.12.0/volume.yaml` and changed the flag `include_constituents: true`.
+
+```sh
+mkdir -p /etc/nabox/harvest/user/restperf/9.12.0
+cp /data/packages/harvest/conf/restperf/9.12.0/volume.yaml /etc/nabox/harvest/user/restperf/9.12.0/custom_volume_flexgroup.yaml
+sed -i 's/^      include_constituents: false/      include_constituents: true/' /etc/nabox/harvest/user/restperf/9.12.0/custom_volume_flexgroup.yaml
+```
+
+
+4. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/restperf/9.14.0/` folder copy from `/data/packages/harvest/conf/restperf/9.14.0/volume.yaml` and changed the flag `include_constituents: true`.
+```sh
+mkdir -p /etc/nabox/harvest/user/restperf/9.14.0
+cp /data/packages/harvest/conf/restperf/9.14.0/volume.yaml /etc/nabox/harvest/user/restperf/9.14.0/custom_volume_flexgroup.yaml
+sed -i 's/^      include_constituents: false/      include_constituents: true/' /etc/nabox/harvest/user/restperf/9.14.0/custom_volume_flexgroup.yaml
+```
+
+5. Restart Harvest via `dc restart` command.
+
+### Extend Zapi volume template
+
+We are going to create a new template. In the commands below, Harvest is installed in `/etc/nabox/harvest`. Adjust as needed.
+
+1. Add file `vi /etc/nabox/harvest/user/zapi/custom.yaml`
+
+2. Add below content to this file.
+
+```yaml
+collector:          Zapi
+objects:
+  Volume:
+    - custom_volume_flexgroup.yaml
+```
+
+3. Create the `custom_volume_flexgroup.yaml` file `vi /etc/nabox/harvest/user/zapi/cdot/9.8.0/custom_volume_flexgroup.yaml`
+
+4. Add these below lines and save.
+
+```yaml
+plugins:
+  - Volume:
+      include_constituents: true
+```
+
+5. Restart Harvest via `dc restart` command.
+
+### Extend ZapiPerf volume template
+
+We are going to create a new template. In the commands below, Harvest is installed in `/etc/nabox/harvest`. Adjust as needed.
+
+1. Add file `vi /etc/nabox/harvest/user/zapiperf/custom.yaml`
+
+2. Add below content to this file.
+
+```yaml
+collector:          ZapiPerf
+objects:
+  Volume:
+    - custom_volume_flexgroup.yaml
+```
+
+3. Create the `custom_volume_flexgroup.yaml` file `vi /etc/nabox/harvest/user/zapiperf/cdot/9.8.0/custom_volume_flexgroup.yaml`
+
+4. Add these below lines and save.
+
+```yaml
+plugins:
+  - Volume:
+      include_constituents: true
+```
+
+5. Restart Harvest via `dc restart` command.
