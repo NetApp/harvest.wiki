@@ -664,15 +664,7 @@ cp /data/packages/harvest/conf/restperf/9.12.0/volume.yaml /etc/nabox/harvest/us
 sed -i 's/^      include_constituents: false/      include_constituents: true/' /etc/nabox/harvest/user/restperf/9.12.0/custom_volume_flexgroup.yaml
 ```
 
-
-4. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/restperf/9.14.0/` folder copy from `/data/packages/harvest/conf/restperf/9.14.0/volume.yaml` and changed the flag `include_constituents: true`.
-```sh
-mkdir -p /etc/nabox/harvest/user/restperf/9.14.0
-cp /data/packages/harvest/conf/restperf/9.14.0/volume.yaml /etc/nabox/harvest/user/restperf/9.14.0/custom_volume_flexgroup.yaml
-sed -i 's/^      include_constituents: false/      include_constituents: true/' /etc/nabox/harvest/user/restperf/9.14.0/custom_volume_flexgroup.yaml
-```
-
-5. Restart Harvest via `dc restart` command.
+4. Restart Harvest via `dc restart` command.
 
 ### Extend Zapi volume template
 
