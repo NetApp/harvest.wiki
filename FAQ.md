@@ -190,10 +190,8 @@ This dashboard requires ONTAP 9.8+ and the APIs are only available via REST. Ple
 ### Answer
 
 FlexGroup dashboard requires FlexGroup Constituents counters enabled in volume templates. They are disabled by default because they typically slow down data collection due to a high number of constituents metrics. You must extend the below volume.yaml templates with the `include_constituents` flag to `true`:
-- conf/rest/9.12.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-rest-volume-template-1) installation,   for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-rest-volume-template) installation
-- conf/restperf/9.12.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-restperf-volume-template-1) installation, for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-restperf-volume-template) installation
-- conf/zapi/cdot/9.8.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapi-volume-template-1) installation,   for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapi-volume-template) installation
-- conf/zapiperf/cdot/9.8.0/volume.yaml -> Steps for [NABox](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapiperf-volume-template-1) installation, for [RPM DEB Native and Docker](https://github.com/NetApp/harvest/wiki/Enabling-FlexGroup-Constituents#extend-zapiperf-volume-template) installation
+
+You can follow the steps based on the your collector (Rest, RestPerf, Zapi, ZapiPerf) and based on the Harvest installation type (RPM, Deb, Native & Docker and NABox 3, NABox 4) accordingly from [Enabling FlexGroup Constituents](https://github.com/NetApp/harvest/discussions/3778) reference document. 
 
 **Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
 
