@@ -619,8 +619,7 @@ We are going to create a new template. In the commands below, Harvest is install
 ```yaml
 collector:          Rest
 objects:
-  Volume:
-    - custom_volume_flexgroup.yaml
+  Volume:  custom_volume_flexgroup.yaml
 ```
 
 3. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/rest/9.12.0/` folder copy from `/data/packages/harvest/conf/rest/9.12.0/volume.yaml` and changed the flag `include_constituents: true`.
@@ -652,8 +651,7 @@ We are going to create a new template. In the commands below, Harvest is install
 ```yaml
 collector:          RestPerf
 objects:
-  Volume:
-    - custom_volume_flexgroup.yaml
+  Volume:  custom_volume_flexgroup.yaml
 ```
 
 3. Create the `custom_volume_flexgroup.yaml` file in `/etc/nabox/harvest/user/restperf/9.12.0/` folder copy from `/data/packages/harvest/conf/restperf/9.12.0/volume.yaml` and changed the flag `include_constituents: true`.
@@ -677,8 +675,7 @@ We are going to create a new template. In the commands below, Harvest is install
 ```yaml
 collector:          Zapi
 objects:
-  Volume:
-    - custom_volume_flexgroup.yaml
+  Volume:  custom_volume_flexgroup.yaml
 ```
 
 3. Create the `custom_volume_flexgroup.yaml` file `vi /etc/nabox/harvest/user/zapi/cdot/9.8.0/custom_volume_flexgroup.yaml`
@@ -704,8 +701,7 @@ We are going to create a new template. In the commands below, Harvest is install
 ```yaml
 collector:          ZapiPerf
 objects:
-  Volume:
-    - custom_volume_flexgroup.yaml
+  Volume:  custom_volume_flexgroup.yaml
 ```
 
 3. Create the `custom_volume_flexgroup.yaml` file `vi /etc/nabox/harvest/user/zapiperf/cdot/9.8.0/custom_volume_flexgroup.yaml`
