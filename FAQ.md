@@ -195,6 +195,13 @@ You can follow the steps based on the your collector (Rest, RestPerf, Zapi, Zapi
 
 **Note:** Enabling FlexGroup Constituents counters may slow down data collection due to a high number of constituents metrics.
 
+## Volume Dashboard
+
+### Cold data detection detail
+
+Example:
+
+
 ## NABox Grafana token is missing
 
 ### The reset dashboard button does not work in NABox and my `nabox-harvest2` logs contain `API token` errors
