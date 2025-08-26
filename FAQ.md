@@ -201,7 +201,9 @@ You can follow the steps based on the your collector (Rest, RestPerf, Zapi, Zapi
 
 **Example:**
 
-Let's say, we have `VolumeTest` volume which has below values,
+Harvest would detect the cold data only for volumes whose `tiering policy` would not be `none`.
+
+Let's say, we have `VolumeTest` volume with `tiering policy` as `snapshot_only` and has below footprint values, 
 ```
 total-footprint value is 6.75GiB,
 volume-blocks-footprint-bin1 is 5.15GiB,
