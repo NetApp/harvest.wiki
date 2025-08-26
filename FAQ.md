@@ -199,8 +199,16 @@ You can follow the steps based on the your collector (Rest, RestPerf, Zapi, Zapi
 
 ### Cold data detection detail
 
-Example:
+**Example:**
 
+Let's say, we have `VolumeTest` volume which has below values,
+```
+total-footprint value is 6.75GiB,
+volume-blocks-footprint-bin1 is 5.15GiB,
+Cold-Tier Physical Usage, which is nothing but volume-blocks-footprint-bin1 => 5.15GiB
+Hot-Tier Physical Usage, which is total-footprint - volume-blocks-footprint-bin1 => 6.75GiB – 5.15GiB = 1.60GiB
+Ratio of hot:cold = 1.60 : 5.15 = 23.70% : 76.30%
+```
 
 ## NABox Grafana token is missing
 
