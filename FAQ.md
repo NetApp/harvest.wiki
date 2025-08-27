@@ -199,8 +199,6 @@ You can follow the steps based on the your collector (Rest, RestPerf, Zapi, Zapi
 
 ### Cold data detection detail
 
-**Example:**
-
 Harvest only detects cold data for volumes whose `tiering policy` is not set to `none`.
 
 Let's say we have a volume named `VolumeTest` with its `tiering policy` set to `snapshot_only`. The following are its footprint values:
