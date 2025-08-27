@@ -201,16 +201,16 @@ You can follow the steps based on the your collector (Rest, RestPerf, Zapi, Zapi
 
 **Example:**
 
-Harvest would detect the cold data only for volumes whose `tiering policy` would not be `none`.
+Harvest only detects cold data for volumes whose `tiering policy` is not set to `none`.
 
-Let's say, we have `VolumeTest` volume with `tiering policy` as `snapshot_only` and has below footprint values, 
-```
-total-footprint value is 6.75GiB,
-volume-blocks-footprint-bin1 is 5.15GiB,
-Cold-Tier Physical Usage, which is nothing but volume-blocks-footprint-bin1 => 5.15GiB
-Hot-Tier Physical Usage, which is total-footprint - volume-blocks-footprint-bin1 => 6.75GiB – 5.15GiB = 1.60GiB
-Ratio of hot:cold = 1.60 : 5.15 = 23.70% : 76.30%
-```
+Let's say we have a volume named `VolumeTest` with its `tiering policy` set to `snapshot_only`. The following are its footprint values:
+
+| Metric                              | Value           | Description                                         |
+|--------------------------------------|-----------------|-----------------------------------------------------|
+| `total-footprint`                    | 6.75 GiB        | Total footprint of the volume                       |
+| `volume-blocks-footprint-bin1`       | 5.15 GiB        | Cold-Tier Physical Usage (data eligible for tiering)|
+| Hot-Tier Physical Usage              | 1.60 GiB        | `total-footprint` - `volume-blocks-footprint-bin1`  |
+| Ratio of hot : cold                  | 23.70% : 76.30% | Percentage split between hot and cold data           |
 
 ## NABox Grafana token is missing
 
