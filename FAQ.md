@@ -199,6 +199,9 @@ You can follow the steps based on the your collector (Rest, RestPerf, Zapi, Zapi
 
 ### Cold data detection detail
 
+**Note:** 
+Volume Hot-Cold Data row in Volume dashboard would displays the detail of hot and cold data of only those volumes which has tiering policy other than none. Those volumes having tiering policy value as `none` would not be displayed here.
+
 Harvest only detects cold data for volumes whose `tiering policy` is not set to `none`.
 
 Let's say we have a volume named `VolumeTest` with its `tiering policy` set to `snapshot_only`. The following are its footprint values:
